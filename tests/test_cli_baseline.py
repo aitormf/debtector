@@ -93,6 +93,13 @@ class TestBaselineSave:
         assert mod["fan_out"] > 0
         assert "instability" in mod
 
+    def test_baseline_file_ends_with_newline(self, tmp_path: Path) -> None:
+        """The file passes end-of-file-fixer as written, so a commit does not modify it."""
+        _seed(str(tmp_path), {"src/a.py": []})
+        cmd_baseline(_args(str(tmp_path), "save"))
+        text = (tmp_path / ".debtector" / "baseline.json").read_text(encoding="utf-8")
+        assert text.endswith("}\n")
+
     def test_save_prints_confirmation(self, tmp_path: Path, capsys) -> None:
         _seed(str(tmp_path), {"src/a.py": []})
         cmd_baseline(_args(str(tmp_path), "save"))

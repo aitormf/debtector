@@ -85,7 +85,7 @@ def _baseline_save(args) -> None:
 
     path = _baseline_path(args.project)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(snapshot, indent=2), encoding="utf-8")
+    path.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
 
     if args.json:
         _json_out({"status": "saved", "path": str(path), "modules": len(modules)})
